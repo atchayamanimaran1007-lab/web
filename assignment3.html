@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini E-Commerce Portal</title>
+<style>
+  body {font-family: Arial; 
+	margin: 0; 
+	background: #f9f9f9;}
+  header {background: #007bff; 
+	color: white;
+	 padding: 10px; 
+	text-align: center;}
+  nav a {margin: 10px; 
+	color: white; 
+	text-decoration: none;
+	 font-weight: bold;}
+  section {padding: 20px;}
+  .product {border: 1px solid #ccc; 
+	    padding: 10px;
+	    margin: 10px;
+   	    display: inline-block;
+	    width: 150px;
+	     background: white;}
+  input, textarea {margin: 5px 0; 
+		   padding: 5px; 
+		   width: 200px;}
+  button {padding: 5px 10px;
+	 background: #007bff; 
+	 color: white; 
+         border: none; 
+	 cursor: pointer;}
+  footer {text-align: center; 
+	  background: #007bff; 
+	  color: white;
+	  padding: 10px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My E-Commerce Portal</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#register">Register</a>
+    <a href="#login">Login</a>
+    <a href="#contact">Contact Us</a>
+    <a href="#about">About Us</a>
+  </nav>
+</header>
+
+<section id="home">
+  <h2>Welcome to our Online Store!</h2>
+  <p>Shop the best products with amazing offers!</p>
+</section>
+
+<section id="products">
+  <h2>Product Items</h2>
+  <div class="product"><b>Smartphone</b><br>₹15,000<br><button>Add to Wishlist</button></div>
+  <div class="product"><b>Headphones</b><br>₹1,000<br><button>Add to Wishlist</button></div>
+  <div class="product"><b>Smartwatch</b><br>₹2,999<br><button>Add to Wishlist</button></div>
+
+  <h3>Your Orders List</h3>
+  <ul><li>Order #101 – Smartphone</li><li>Order #102 – Headphones</li></ul>
+
+  <h3>Wishlist</h3>
+  <ul><li>Smartwatch</li></ul>
+
+  <h3>Comments & Reviews</h3>
+  <textarea placeholder="Write your review here..."></textarea><br>
+  <button>Submit Review</button>
+</section>
+
+<section id="register">
+  <h2>User Registration</h2>
+  <form onsubmit="return validateRegister()">
+    <input id="rname" placeholder="Full Name"><br>
+    <input id="remail" placeholder="Email"><br>
+    <input id="rpass" type="password" placeholder="Password"><br>
+    <button type="submit">Register</button>
+  </form>
+</section>
+
+<section id="login">
+  <h2>User Login</h2>
+  <form onsubmit="return validateLogin()">
+    <input id="lemail" placeholder="Email"><br>
+    <input id="lpass" type="password" placeholder="Password"><br>
+    <button type="submit">Login</button>
+  </form>
+</section>
+
+<section id="contact">
+  <h2>Customer Care</h2>
+  <p>Email: support@shop.com</p>
+  <p>Phone: +91 6379484426 </p>
+  <textarea placeholder="Report a problem..."></textarea><br>
+  <button>Send Report</button>
+</section>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>We are a small e-commerce startup focused on delivering quality products at fair prices.</p>
+</section>
+
+<footer>
+  <p>&copy; 2025 My E-Commerce Portal</p>
+</footer>
+
+<script>
+function validateRegister() {
+  let name = document.getElementById("rname").value;
+  let email = document.getElementById("remail").value;
+  let pass = document.getElementById("rpass").value;
+  if(name=="" || email=="" || pass=="") {
+    alert("All fields are required!");
+    return false;
+  }
+  alert("Registration successful!");
+  return true;
+}
+
+function validateLogin() {
+  let email = document.getElementById("lemail").value;
+  let pass = document.getElementById("pass").value;
+  if(email=="" || pass=="") {
+    alert("Please enter both Email and Password!");
+    return false;
+  }
+  alert("Login successful!");
+  return true;
+}
+</script>
+
+</body>
+</html>
